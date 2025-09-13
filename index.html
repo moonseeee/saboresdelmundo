@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sabores del Mundo - Formal & Frío</title>
+    <!-- Tipografía serif formal -->
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Lora:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            scroll-behavior: smooth;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Merriweather', serif;
+            margin: 0;
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: #ecf0f1;
+        }
+        header {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+            color: white;
+        }
+        .collage {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            opacity: 0.8;
+        }
+        .collage img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1s ease;
+        }
+        .collage img:hover {
+            transform: scale(1.1);
+        }
+        .overlay {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(44, 62, 80, 0.6);
+        }
+        header .texto-portada {
+            position: relative;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+        }
+        header h1 {
+            font-size: 64px;
+            margin: 0;
+            color: #ecf0f1;
+        }
+        header p {
+            font-size: 24px;
+            color: #bdc3c7;
+        }
+
+        nav {
+            background-color: #2c3e50;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 15px 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        nav a {
+            text-decoration: none;
+            color: #ecf0f1;
+            font-weight: 700;
+            font-size: 18px;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: #1abc9c;
+        }
+
+        .seccion {
+            max-width: 900px;
+            margin: 60px auto;
+            background-color: #34495e;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+        .seccion h2 {
+            color: #1abc9c;
+            font-size: 36px;
+            margin-top: 0;
+        }
+        .seccion img {
+            width: 100%;
+            border-radius: 15px;
+            margin: 20px 0;
+            transition: transform 0.8s ease, filter 0.8s ease;
+            filter: grayscale(30%);
+        }
+        .seccion img:hover {
+            transform: scale(1.05);
+            filter: grayscale(0%);
+        }
+        .creador {
+            font-style: italic;
+            color: #bdc3c7;
+            margin-top: 10px;
+        }
+        .boton-fuente {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background-color: #1abc9c;
+            color: #2c3e50;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 18px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .boton-fuente:hover {
+            background-color: #16a085;
+            color: #ecf0f1;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            font-size: 16px;
+            color: #95a5a6;
+        }
+
+        @media screen and (max-width: 768px) {
+            header h1 {
+                font-size: 48px;
+            }
+            header p {
+                font-size: 18px;
+            }
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Portada con collage animado -->
+    <header id="portada">
+        <div class="collage">
+            <img src="gas1.jpg" alt="gas1.jpg">
+            <img src="gas2.jpg" alt="gas2.jpg">
+            <img src="gas3.jpg" alt="gas3.jpg">
+            <img src="gas4.jpg" alt="gas4.jpg">
+        </div>
+        <div class="overlay"></div>
+        <div class="texto-portada">
+            <h1>Sabores del Mundo</h1>
+            <p>Conoce las cocinas más respetadas del planeta</p>
+        </div>
+    </header>
+
+    <!-- Menú -->
+    <nav>
+        <a href="#paises">Países</a>
+        <a href="#platillos">Platillos</a>
+        <a href="#fuentes">Fuentes</a>
+        <a href="contacto.html">Contacto</a>
+    </nav>
+
+    <!-- Sección Países destacados -->
+    <div class="seccion" id="paises">
+        <h2>Países con Gastronomía Reconocida</h2>
+
+        <div>
+            <h3>Italia 🇮🇹</h3>
+            <img src="itali.jpg" alt="Comida de Italia">
+            <p>Italia se destaca por sus recetas icónicas como la Pizza Napoletana, la Pasta Carbonara o el Risotto de Milan. Cada región tiene su propia identidad culinaria.</p>
+            <p class="creador">Pizza Margherita fue popularizada por <strong>Raffaele Esposito</strong> en 1889, al crear una pizza con los colores de la bandera italiana.</p>
+            <a class="boton-fuente" href="https://www.tasteatlas.com/100-best-cuisines-in-the-world" target="_blank">Fuente: TasteAtlas ranking mundial</a>
+        </div>
+
+        <hr>
+
+        <div>
+            <h3>Japón 🇯🇵</h3>
+            <img src="sushi.jpg" alt="Comida japonesa">
+            <p>Reconocido por su atención al detalle, presentación artística, uso de ingredientes frescos y técnicas ancestrales. Platillos como sushi, ramen o tempura son ejemplos destacados.</p>
+            <p class="creador">El sushi estilo moderno (nigiri) fue popularizado por <strong>Hanaya Yohei</strong> en el siglo XIX en Edo (hoy Tokio).</p>
+            <a class="boton-fuente" href="https://www.worldgastronomy.org/" target="_blank">Fuente: World Gastronomy Institute</a>
+        </div>
+
+        <hr>
+
+        <div>
+            <h3>México 🇲🇽</h3>
+            <img src="gas2.jpg" alt="Comida mexicana">
+            <p>México es reconocido por su herencia que mezcla tradiciones indígenas, españolas y más recientes, resultando en platillos como mole, tacos, pozole o chiles en nogada.</p>
+            <p class="creador">Muchos platillos tienen origen colectivo ancestral; por ejemplo, el mole poblano surge de mezclas culturales en Puebla.</p>
+            <a class="boton-fuente" href="https://www.tasteatlas.com/100-best-cuisines-in-the-world" target="_blank">Fuente: TasteAtlas ranking mundial</a>
+        </div>
+
+        <hr>
+
+        <div>
+            <h3>España 🇪🇸</h3>
+            <img src="españa.jpg" alt="Comida española">
+            <p>España destaca por su cocina mediterránea, variedad regional, tapas, mariscos frescos y platos como la paella, el gazpacho y la tortilla de patatas.</p>
+            <p class="creador">La paella nació en Valencia como plato campesino que utilizaba ingredientes locales.</p>
+            <a class="boton-fuente" href="https://www.tasteatlas.com/100-best-cuisines-in-the-world" target="_blank">Fuente: TasteAtlas ranking mundial</a>
+        </div>
+    </div>
+
+    <!-- Sección Platillos -->
+    <div class="seccion" id="platillos">
+        <h2>Platillos Destacados</h2>
+
+        <div>
+            <h3>🌮 Tacos Mexicanos</h3>
+            <img src="imagen.jpg" alt="Tacos Mexicanos">
+            <p>Los tacos son uno de los más emblemáticos platillos mexicanos. Tortillas rellenas de carne, verduras, salsas, con gran diversidad según región.</p>
+            <p class="creador">Origen: tradición ancestral de México, evolucionados con variantes modernas.</p>
+        </div>
+
+        <hr>
+
+        <div>
+            <h3>🍣 Sushi Japonés</h3>
+            <img src="sushi1.jpg" alt="Sushi Japonés">
+            <p>El sushi combina arroz sazonado, vinagre, pescado fresco u otros ingredientes, cuidando presentación y frescura.</p>
+            <p class="creador">Casa de Yohei (Hanaya Yohei) en Edo fue pionero del nigiri moderno en el siglo XIX.</p>
+        </div>
+
+        <hr>
+
+        <div>
+            <h3>🍕 Pizza Italiana</h3>
+            <img src="itali.jpg" alt="Pizza Italiana">
+            <p>Plato italiano clásico: masa, tomate, queso y hierbas. La Margherita simboliza los colores nacionales.</p>
+            <p class="creador">Chef Raffaele Esposito fue quien popularizó la Pizza Margherita en 1889.</p>
+        </div>
+    </div>
+
+    <!-- Sección Fuentes -->
+    <div class="seccion" id="fuentes">
+        <h2>Fuentes de Información Confiables</h2>
+        <ul>
+            <li><a href="https://www.tasteatlas.com/100-best-cuisines-in-the-world" target="_blank" style="color:#1abc9c;">TasteAtlas – 100 Best Cuisines in the World</a></li>
+            <li><a href="https://www.worldgastronomy.org/" target="_blank" style="color:#1abc9c;">World Gastronomy Institute</a></li>
+            <li><a href="https://es.wikipedia.org/wiki/Gastronom%C3%ADa_de_Italia" target="_blank" style="color:#1abc9c;">Wikipedia: Gastronomía de Italia</a></li>
+            <li><a href="https://es.wikipedia.org/wiki/Cocina_de_Jap%C3%B3n" target="_blank" style="color:#1abc9c;">Wikipedia: Cocina de Japón</a></li>
+            <li><a href="https://es.wikipedia.org/wiki/Gastronom%C3%ADa_de_M%C3%A9xico" target="_blank" style="color:#1abc9c;">Wikipedia: Gastronomía de México</a></li>
+            <li><a href="https://es.wikipedia.org/wiki/Gastronom%C3%ADa_de_Espa%C3%B1a" target="_blank" style="color:#1abc9c;">Wikipedia: Gastronomía de España</a></li>
+        </ul>
+    </div>
+
+    <footer>
+        &copy; 2025 Sabores del Mundo. Diseño formal, tonos fríos.
+    </footer>
+
+</body>
+</html>
